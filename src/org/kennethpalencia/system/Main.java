@@ -3,15 +3,10 @@ package org.kennethpalencia.system;
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.control.TabPane;
-import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
-import org.kennethpalencia.model.Empleado;
-import org.kennethpalencia.view.EmpleadoView;
+import org.kennethpalencia.controller.SuperficieController;
+import org.kennethpalencia.view.SuperficieView;
 
-/**
- *
- * @author aruba
- */
 public class Main extends Application {
 
     public static void main(String[] args) {
@@ -20,15 +15,16 @@ public class Main extends Application {
 
     @Override
     public void start(Stage stage) throws Exception {
-        EmpleadoView vista = new EmpleadoView();
+        SuperficieView vista = new SuperficieView();
+        
+        // Conectamos el controlador con la vista
+        new SuperficieController(vista);
 
-        TabPane raiz = vista.getPanelPestaña();
+        TabPane raiz = vista.getPanelPestana();
         Scene escena = new Scene(raiz, 450, 600);
+        
+        stage.setTitle("Constructora");
         stage.setScene(escena);
         stage.show();
-        
-         // Empleado emp = new Empleado();
-         // emp.id = "12";
     }
-
 }
